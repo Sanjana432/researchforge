@@ -1,0 +1,24 @@
+{
+  "notice": "All documents and numbers in this fixture are synthetic. They demonstrate audit behavior and are not external research.",
+  "question": "What tradeoffs should a support team consider when choosing retrieval augmented generation or fine tuning?",
+  "sources": [
+    {
+      "title": "Synthetic architecture memo · retrieval pilot",
+      "url": "https://example.com/demo/retrieval-memo",
+      "retrieved_at": "2026-11-20T00:00:00+00:00",
+      "content": "Retrieval augmented generation lets the support team update its knowledge base without retraining the language model. The retrieval pilot required an indexing pipeline and document access controls. Support answers with retrieved passages were easier for reviewers to trace back to a document. Retrieval can still return irrelevant passages, so the support team needs evaluation and abstention checks."
+    },
+    {
+      "title": "Synthetic experiment note · fine tuning",
+      "url": "https://example.com/demo/tuning-note",
+      "retrieved_at": "2026-11-20T00:00:00+00:00",
+      "content": "Fine tuning improved the support assistant's response format in our synthetic experiment. Fine tuning required a curated training set and a separate evaluation set. The support team could not treat fine tuning as a reliable way to refresh changing policy facts. Fine tuning and retrieval augmented generation can be combined when both response behavior and current knowledge matter."
+    },
+    {
+      "title": "Synthetic operations checklist · evaluation",
+      "url": "https://example.com/demo/evaluation-checklist",
+      "retrieved_at": "2026-11-20T00:00:00+00:00",
+      "content": "The support team should evaluate answer support, latency and cost on representative questions. Retrieval augmented generation adds retrieval latency and an index maintenance workload. Fine tuning adds training and model version management costs. Neither approach removes the need for document permissions, prompt injection defenses or human review of high impact support decisions."
+    }
+  ]
+}

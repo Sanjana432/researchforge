@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "researchforge"
+version = "1.0.0"
+description = "A bounded multi-agent research workflow with an inspectable evidence ledger"
+requires-python = ">=3.11"
+dependencies = ["streamlit==1.67.0", "langgraph==1.2.24"]
+
+[project.optional-dependencies]
+live = ["langchain-mistralai==1.2.0", "tavily-python==0.8.5"]
+
+[tool.setuptools.packages.find]
+include = ["researchforge*"]
