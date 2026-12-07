@@ -97,7 +97,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertTrue(result["review"]["passed"])
         self.assertEqual(result["writer_passes"], 2)
 
-    def test_invalid_ai_critic_verdict_fails_closed(self):
+    def test_invalid_review_verdict_fails_closed(self):
         def provider(system, user):
             return "not JSON" if system.startswith("Audit") else "Finding [E1]."
         result = ResearchWorkflow(self.sources, provider=provider, max_revisions=0).run(QUESTION)

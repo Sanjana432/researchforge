@@ -2,7 +2,7 @@
 
 The workflow is an actual compiled LangGraph `StateGraph`, not a sequence of UI labels. Nodes return explicit state updates. The Critic routes back to the Writer only when evidence exists, the audit failed and the configured revision budget remains. A three-revision budget permits at most four Writer passes. The graph recursion limit is 30.
 
-Planner, Search and Reader are deterministic/tool-based stages. Live mode uses separate Writer and Critic model calls. The baseline uses no LLM and returns exact selected evidence. This distinction is visible in the app and saved run metadata.
+Planner, Search and Reader use deterministic rules and source tools. Connected mode calls the selected provider separately for drafting and review. The baseline returns exact evidence spans. Run metadata records the selected mode.
 
 Source adapters normalize HTTP(S) provenance URLs, remove fragments and deduplicate equivalent paths. URL query strings remain because they may identify different documents. Uploaded sources are never fetched. Live search and extraction go through Tavily rather than a general-purpose local URL fetcher. Each source is capped at 30,000 characters; each run at 20 sources.
 

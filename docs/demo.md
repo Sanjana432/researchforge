@@ -5,8 +5,8 @@
 3. Explain that the three documents are synthetic architecture/experiment/operations notes. Their observations are demo data, not independently sourced claims.
 4. Open **Evidence ledger**. Pick `[E1]` and inspect its exact quote, source ID and offsets.
 5. Open **Sources** and compare that quote to the captured source text.
-6. Open **Agent activity**. Show all five executed LangGraph stages and their timings.
-7. Open **Audit & export**. Explain citation coverage versus actual semantic support. Download the report and full run JSON.
+6. Open **Workflow**. Show the five executed LangGraph stages and their timings.
+7. Open **Review and export**. Inspect citation coverage and check claims against their evidence. Download the report and full run JSON.
 8. Ask an unrelated question such as “subatomic neutrino spectroscopy”. The run has no supported findings and report export is disabled.
 9. Optionally select live web search and configured model credentials. This performs actual external requests and may incur charges.
 

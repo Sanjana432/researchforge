@@ -1,0 +1,27 @@
+.stMainBlockContainer {
+  max-width: 78rem;
+  padding-top: 2rem;
+}
+.stMain h1 {
+  font-size: clamp(1.85rem, 4vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.stMain h2, .stMain h3 { letter-spacing: -.025em; }
+[data-testid="stMetric"] {
+  background: white;
+  font-variant-numeric: tabular-nums;
+}
+[data-testid="stTabs"] [role="tablist"] {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.stMain button:focus-visible, .stMain a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stMain button { transition: background-color 140ms ease, border-color 140ms ease; }
+  [data-testid="stTabPanel"] { animation: reveal-panel 150ms ease-out; }
+  @keyframes reveal-panel { from { opacity: .8; } to { opacity: 1; } }
+}

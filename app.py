@@ -10,19 +10,17 @@ from researchforge.workflow import ResearchWorkflow, save_run
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.getenv("RESEARCHFORGE_DATA_DIR", str(ROOT/"data")))
 DEMO = (ROOT/"demo/sources.json").read_text(encoding="utf-8")
-st.set_page_config(page_title="ResearchForge · Evidence workspace", page_icon="◈", layout="wide")
+st.set_page_config(page_title="ResearchForge · Evidence workspace", layout="wide")
+st.html(ROOT / "workspace.css")
 
 with st.sidebar:
-    st.title("◈ ResearchForge")
-    st.caption("From question to evidence-backed brief.")
+    st.title("ResearchForge")
+    st.caption("Workspace settings")
     source_mode = st.selectbox("Research sources", ["Synthetic demo", "Upload source snapshots", "Live web search"])
     model_mode = st.selectbox("Writer and Critic", ["Demo", "Mistral", "Sarvam"])
     max_sources = st.slider("Live source budget", 1, 8, 5, disabled=source_mode != "Live web search")
     revisions = st.slider("Maximum revisions", 0, 3, 1)
-    st.caption("One initial draft plus this many revisions. Live AI uses your selected provider; web search uses Tavily.")
-    st.divider()
-    if st.button("Load demo question", width="stretch"):
-        st.session_state.question = json.loads(DEMO)["question"]
+    st.caption("One initial draft plus the selected revisions. Connected drafting uses your selected provider. Live search uses Tavily.")
     history = sorted((DATA/"runs").glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[:15]
     if history:
         chosen = st.selectbox("Saved runs", [None]+history, format_func=lambda p: "Choose a run…" if p is None else p.stem)
@@ -30,12 +28,14 @@ with st.sidebar:
             st.session_state.result = json.loads(chosen.read_text(encoding="utf-8"))
     st.caption("Run snapshots are saved locally. This app is designed for trusted, single-user use.")
 
-st.title("Research you can inspect.")
-st.write("A visible plan, captured sources, exact evidence spans and a bounded review loop.")
+st.title("Evidence workbench")
+st.caption("Capture sources, trace claims to exact passages, and review the draft before export.")
+if st.button("Load demo question"):
+    st.session_state.question = json.loads(DEMO)["question"]
 question = st.text_area("Research question", key="question", height=90, placeholder="What tradeoffs should a support team consider when choosing retrieval augmented generation or fine tuning?")
 uploaded = None
 if source_mode == "Synthetic demo":
-    st.info("The demo uses three synthetic documents. Its examples and findings are not external research.")
+    st.info("The demo uses three synthetic source documents.")
 elif source_mode == "Upload source snapshots":
     uploaded = st.file_uploader("Sources JSON (title, url and content per source)", type=["json"])
     st.download_button("Download example source format", DEMO, "example-sources.json", "application/json")
@@ -70,22 +70,21 @@ if st.button("Start research", type="primary"):
 
 result = st.session_state.get("result")
 if result is None:
-    st.markdown("### A clear trail from question to claim")
-    st.write("Explore the demo, inspect the source snapshots, and see exactly which evidence each finding references.")
+    st.info("Load the demo question or enter your own, then start a research run.")
     st.stop()
 
 st.subheader(result["question"])
 columns = st.columns(4)
 for col, label, value in zip(columns, ["Sources captured", "Evidence spans", "Citation coverage", "Writer passes"],
                              [len(result["sources"]), len(result["evidence"]), f"{result['review']['citation_coverage']:.0%}", result["writer_passes"]]):
-    col.metric(label, value)
+    col.metric(label, value, border=True)
 st.caption(f"{result['mode']} · Run {result['run_id']}")
 if any(s["kind"] == "synthetic demo" for s in result["sources"]):
     st.warning("This run uses synthetic demo sources. Do not present these findings as real research.")
 for warning in result["warnings"]:
     st.warning(warning)
 
-report_tab, ledger_tab, sources_tab, agents_tab, audit_tab = st.tabs(["Report", "Evidence ledger", "Sources", "Agent activity", "Audit & export"])
+report_tab, ledger_tab, sources_tab, agents_tab, audit_tab = st.tabs(["Report", "Evidence ledger", "Sources", "Workflow", "Review and export"])
 with report_tab:
     if not result["review"]["passed"]:
         st.warning("This draft needs review. Report export is disabled until the audit passes.")

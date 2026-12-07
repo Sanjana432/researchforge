@@ -13,7 +13,7 @@ A five-stage research workspace built with LangGraph, LangChain and Streamlit. I
 - **Planner:** creates an explicit research procedure.
 - **Search:** selects uploaded snapshots or retrieves web sources through Tavily.
 - **Reader:** ranks relevant sentences and records exact character spans.
-- **Writer:** produces an extractive baseline or an LLM-generated brief with `[E#]` references.
+- **Writer:** composes an extractive report or a connected draft with `[E#]` references.
 - **Critic:** checks citation IDs, paragraph coverage and exact source spans. Live mode adds a separate model-based support review.
 - **Bounded revisions:** zero to three revisions after the initial draft; no unbounded agent loop.
 - **Evidence ledger:** source URL, captured text, retrieval time, SHA-256 hash and evidence offsets.
@@ -76,7 +76,7 @@ flowchart LR
     P --> S[Search / supplied sources]
     S --> R[Reader: exact evidence spans]
     R --> W[Writer]
-    W --> C[Critic: mechanical + optional AI checks]
+    W --> C[Critic: citation and source checks]
     C -->|failed and budget remains| W
     C -->|passed or budget exhausted| O[Inspectable run snapshot]
     O --> E[Report export only if audit passes]
@@ -94,7 +94,7 @@ Tests cover exact-span provenance, fabricated-quote rejection, source deduplicat
 
 ## Honest limits
 
-Passing the audit means citation syntax, paragraph coverage and source-span integrity passed. It does **not** establish truth or prove that a cited source supports every inference. The live AI Critic can also be wrong. Source ranking is lexical, capped at three spans per source; it may miss nuanced or multilingual evidence. No automatic contradiction resolution, PDF ingestion, browser crawling, authentication or collaborative editing is included.
+Passing the audit means citation syntax, paragraph coverage and source-span integrity passed. Check source quality and verify that the claims follow from the cited evidence before reusing a report. Source ranking uses lexical overlap and caps results at three spans per source, so it can miss nuanced or multilingual evidence. The workspace accepts text snapshots and is designed for local, single-user use.
 
 This is a single-user portfolio app. Local runs are stored in `data/runs/` and excluded from Git; `RESEARCHFORGE_DATA_DIR` changes the data directory. Do not deploy publicly with sensitive sources without adding access controls and retention policies.
 
