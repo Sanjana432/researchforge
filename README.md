@@ -103,3 +103,5 @@ This is a single-user portfolio app. Local runs are stored in `data/runs/` and e
 Developed a five-stage LangGraph research workflow with LangChain model integrations, source snapshots, exact-span evidence, citation audits and bounded Writer–Critic revisions; added run traces, persistence and reproducible offline demos.
 
 License: [MIT](LICENSE).
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
